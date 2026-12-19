@@ -12,19 +12,6 @@ export default class ProductsPage extends HTMLElement {
   }
 
   async render() {
-    // TODO: support for loops in JSX from WCC would be nice - https://github.com/ProjectEvergreen/wcc/discussions/84
-    const productsHtml = this.#products.map((product) => {
-      const { title, thumbnail } = product;
-
-      return `
-        <app-card
-          title="${title}"
-          thumbnail="${thumbnail}"
-        >
-        </app-card>
-      `
-    }).join('\n');
-
     // TODO: Fragment tags would be nice here from WCC - https://github.com/ProjectEvergreen/wcc/issues/137
     return (
       <div>
@@ -33,7 +20,9 @@ export default class ProductsPage extends HTMLElement {
 
         <h3>List of Products: {this.#products.length}</h3>
         <div class="products-cards-container">
-          {productsHtml}
+          {this.#products.map(({ title, thumbnail }) => (
+            <app-card title={title} thumbnail={thumbnail}></app-card>
+          ))}
         </div>
       </div>
     )

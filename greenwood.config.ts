@@ -8,7 +8,7 @@ export default {
       inferredObservability: true,
     }),
     greenwoodPluginAdapterVercel({
-      runtime: 'nodejs22.x'
+      runtime: 'nodejs24.x'
     })
   ]
 } satisfies Config;
